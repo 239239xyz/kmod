@@ -1,0 +1,9 @@
+{
+  "tag": "ponwrt-060d6f48",
+  "ponwrt": "f6977f2947eb355b106470354feae3d14868fbdd",
+  "latest": "6.18.60~650e59d9fea265ac27716e625bf1fd74-r1",
+  "updated": "2026-12-10T17:23:16Z",
+  "keep": [
+    "6.18.60~650e59d9fea265ac27716e625bf1fd74-r1"
+  ]
+}

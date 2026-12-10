@@ -1,0 +1,161 @@
+name: Core（内核 + 全部 kmod）
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: 上游分支或提交
+        default: main
+      force:
+        description: 上游没变也重编
+        type: boolean
+        default: false
+  schedule:
+    - cron: '0 20 * * *'   # 每天看一次上游
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: core
+  cancel-in-progress: false
+
+env:
+  # ── 改成你的 ──────────────────────────────
+  UPSTREAM: owner/your-firmware-source      # 固件源码
+  CORE_REPO: 239239xyz/kmod           # 本模板对应的 feed 仓库
+  BOARD: airoha                             # target/linux/<BOARD>
+  TARGET: airoha
+  SUBTARGET: an7581
+  DEVICE: nokia_xg-040g-md-ubi
+  # ──────────────────────────────────────────
+  # 注意：env 块里不能用 ${{ env.X }}，这里直接写死目录
+  CORE_PATH: snapshot/targets/airoha/an7581   # 改成 <target>/<subtarget>
+
+jobs:
+  check:
+    name: 上游有没有影响内核的变化
+    runs-on: ubuntu-24.04
+    outputs:
+      build: ${{ steps.c.outputs.build }}
+      sha: ${{ steps.c.outputs.sha }}
+    steps:
+      - id: c
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REF: ${{ inputs.ref || 'main' }}
+          FORCE: ${{ inputs.force || false }}
+        run: |
+          sha=$(gh api "repos/$UPSTREAM/commits/$REF" --jq .sha)
+          last=$(curl -fsSL "https://raw.githubusercontent.com/$CORE_REPO/main/state.json" 2>/dev/null || echo '{}')
+          lsha=$(jq -r '.ponwrt // empty' <<<"$last")
+          build=false
+          if [ "$FORCE" = true ] || [ -z "$lsha" ]; then build=true
+          elif [ "$sha" != "$lsha" ]; then
+            cmp=$(gh api "repos/$UPSTREAM/compare/$lsha...$sha")
+            n=$(jq '.files | length' <<<"$cmp")
+            # 文件太多时 API 会截断，按「有变化」处理
+            if [ "$n" -ge 300 ] || jq -r '.files[].filename' <<<"$cmp" \
+                 | grep -qE '^(target/linux/|include/kernel|package/kernel/|toolchain/|include/target\.mk)'; then
+              build=true
+            fi
+          fi
+          { echo "build=$build"; echo "sha=$sha"; } >>"$GITHUB_OUTPUT"
+
+  build:
+    needs: check
+    if: needs.check.outputs.build == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 腾磁盘
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          sudo mkdir -p /mnt/build && sudo chown "$USER" /mnt/build
+
+      - name: 拉上游源码
+        run: |
+          git init -q /mnt/build/src && cd /mnt/build/src
+          git remote add origin "https://github.com/$UPSTREAM.git"
+          git fetch -q --depth 1 origin "${{ needs.check.outputs.sha }}"
+          git checkout -q FETCH_HEAD
+
+      - name: 装 feeds + 固定 vermagic + 生成配置
+        working-directory: /mnt/build/src
+        env:
+          APK_PRIVATE_KEY: ${{ secrets.APK_PRIVATE_KEY }}
+        run: bash scripts/prepare.sh core   # 内部调用 fix-vermagic.sh
+
+      - name: 下载 + 编译
+        working-directory: /mnt/build/src
+        # IGNORE_ERRORS 只吞 n/m，吞 y 会产出半残固件
+        run: |
+          make download -j"$(nproc)" || make download -j1 V=s
+          make -j"$(nproc)" IGNORE_ERRORS='n m' || make -j1 V=s IGNORE_ERRORS='n m'
+
+      - name: 打包（全量，留给 Release 做冷门包退路）
+        id: pack
+        working-directory: /mnt/build/src
+        run: |
+          pv=$(sed -n 's/^KERNEL_PATCHVER:=//p' "target/linux/$BOARD/Makefile")
+          kv=$pv$(sed -n "s/^LINUX_VERSION-$pv = //p" "target/linux/generic/kernel-$pv")
+          name="$kv~$(cat .vermagic)-r1"
+          src=bin/targets/$TARGET/$SUBTARGET/packages
+          ls "$src" | grep -q -- "-$name\.apk$" || { echo "版本对不上：vermagic 没生效" >&2; exit 1; }
+          test -s "$src/packages.adb" || { echo "缺已签名索引 packages.adb" >&2; exit 1; }
+          mkdir -p "/mnt/build/full/$name" && cp -a "$src/." "/mnt/build/full/$name/"
+          tar -C /mnt/build/full -czf "/mnt/build/full-$name.tar.gz" "$name"
+          echo "name=$name" >>"$GITHUB_OUTPUT"
+
+      - name: 只保留白名单 kmod 并重签索引
+        working-directory: /mnt/build/src
+        env:
+          NAME: ${{ steps.pack.outputs.name }}
+        run: |
+          # apk 用构建树的那个；私钥是 prepare 阶段从 APK_PRIVATE_KEY 写进来的 private-key.pem
+          APK=staging_dir/host/bin/apk \
+            bash "$GITHUB_WORKSPACE/scripts/select-kmods.sh" \
+                 "bin/targets/$TARGET/$SUBTARGET/packages" "/mnt/build/out/$NAME" \
+                 "$GITHUB_WORKSPACE/kmods.list" private-key.pem
+          cp bin/targets/$TARGET/$SUBTARGET/*.buildinfo "/mnt/build/out/$NAME/" 2>/dev/null || true
+
+      - name: 索引验签自检（推之前必须过）
+        working-directory: /mnt/build/src
+        env:
+          NAME: ${{ steps.pack.outputs.name }}
+        run: |
+          APK=staging_dir/host/bin/apk
+          rm -rf "$RUNNER_TEMP/vroot" && mkdir -p "$RUNNER_TEMP/vroot"
+          $APK --root "$RUNNER_TEMP/vroot" --initdb add >/dev/null 2>&1 || true
+          echo "file:///mnt/build/out/$NAME/packages.adb" >"$RUNNER_TEMP/repo.list"
+          out=$($APK --root "$RUNNER_TEMP/vroot" --keys-dir "$GITHUB_WORKSPACE/keys" \
+                     --repositories-file "$RUNNER_TEMP/repo.list" update 2>&1)
+          echo "$out"
+          grep -q "OK: .* distinct packages available" <<<"$out" \
+            || { echo "索引验签失败：设备上会 UNTRUSTED，不要推" >&2; exit 1; }
+
+      - name: 推到 feed 仓库
+        env:
+          DEPLOY_KEY: ${{ secrets.CORE_DEPLOY_KEY }}
+          NAME: ${{ steps.pack.outputs.name }}
+          SHA: ${{ needs.check.outputs.sha }}
+        run: |
+          eval "$(ssh-agent -s)" >/dev/null && ssh-add - <<<"$DEPLOY_KEY" 2>/dev/null
+          git clone -q --depth 1 "git@github.com:$CORE_REPO.git" /mnt/build/feed && cd /mnt/build/feed
+          mkdir -p "$CORE_PATH" && cp -a "/mnt/build/out/$NAME" "$CORE_PATH/$NAME"
+          # state.json 让固件工作流拿到同一个上游提交
+          jq -n --arg s "$SHA" --arg n "$NAME" --arg t "$(date -u +%FT%TZ)" \
+            '{ponwrt:$s, latest:$n, updated:$t}' >state.json
+          python3 scripts/index.py
+          # 单提交强推：二进制历史会把仓库撑爆，但各版本目录都保留
+          git checkout -q --orphan new && git add -A
+          git -c user.name=ci -c user.email=ci@localhost commit -qm "kmod $NAME"
+          git push -q -f origin new:main
+
+      - name: 触发固件
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run firmware.yml -f name="${{ steps.pack.outputs.name }}" -f sha="${{ needs.check.outputs.sha }}"
