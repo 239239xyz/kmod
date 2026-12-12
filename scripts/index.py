@@ -370,6 +370,13 @@ def write_version_page(rel, n, total, date):
   <p class="note">本项目为非官方项目。部分固件组件版权归原厂原作者所有，随固件整体分发；
   所需源码均从公开仓库获取。</p>
 </section>
+<section class="about">
+  <h3>声明</h3>
+  <p>本项目为个人非商业开源项目。固件按「现状」提供，<strong>刷机存在变砖与数据丢失风险</strong>，
+  请自行评估并承担；本项目不提供任何担保，也不收集任何用户数据。</p>
+  <p class="note">完整条款：<a href="https://github.com/239239xyz/ponwrt-airoha/blob/main/docs/DISCLAIMER.md"
+  target="_blank" rel="noopener noreferrer">郑重声明与合规免责条款</a></p>
+</section>
 <div class="foot">
   <span>安装：<code>apk update &amp;&amp; apk add &lt;包名&gt;</code> · 只建议 apk add，不要 apk upgrade</span>
   <span>固件仓：<a href="{FW_REPO}" target="_blank" rel="noopener noreferrer">ponwrt-airoha</a>
@@ -538,6 +545,13 @@ def main():
   </ul>
   <p class="note">本项目为非官方项目。部分固件组件版权归原厂原作者所有，随固件整体分发；
   所需源码均从公开仓库获取。</p>
+</section>
+<section class="about">
+  <h3>声明</h3>
+  <p>本项目为个人非商业开源项目。固件按「现状」提供，<strong>刷机存在变砖与数据丢失风险</strong>，
+  请自行评估并承担；本项目不提供任何担保，也不收集任何用户数据。</p>
+  <p class="note">完整条款：<a href="https://github.com/239239xyz/ponwrt-airoha/blob/main/docs/DISCLAIMER.md"
+  target="_blank" rel="noopener noreferrer">郑重声明与合规免责条款</a></p>
 </section>
 <div class="foot">
   <span>固件仓：<a href="{FW_REPO}" target="_blank" rel="noopener noreferrer">ponwrt-airoha</a>
