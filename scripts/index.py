@@ -357,6 +357,7 @@ def write_version_page(rel, n, total, date):
     <li>目录名里的 <code>~vermagic</code> 和固件内核一致，装得上</li>
     <li>系统包（<code>kernel</code>、<code>libc</code>、<code>base-files</code>）强制排除，不会误升级内核</li>
     <li>需要什么装什么，不必为了一个功能重刷整机固件</li>
+    <li>只保留最近 3 个内核版本，第 4 个出现时自动删掉最旧的</li>
   </ul>
 </section>
 <section class="about">
@@ -531,6 +532,7 @@ def main():
     <li>目录名里的 <code>~vermagic</code> 和固件内核一致，装得上</li>
     <li>系统包（<code>kernel</code>、<code>libc</code>、<code>base-files</code>）强制排除，不会误升级内核</li>
     <li>需要什么装什么，不必为了一个功能重刷整机固件</li>
+    <li>只保留最近 3 个内核版本，第 4 个出现时自动删掉最旧的</li>
   </ul>
 </section>
 <section class="about">
@@ -553,7 +555,6 @@ def main():
   <span>固件仓：<a href="{FW_REPO}" target="_blank" rel="noopener noreferrer">ponwrt-airoha</a>
         （<a href="{FW_RELEASES}" target="_blank" rel="noopener noreferrer">下载固件</a>）
         · 源码仓：<a href="{SRC_REPO}" target="_blank" rel="noopener noreferrer">pbs05/ponwrt</a></span>
-  <span>目录名里的 <code>~vermagic</code> 必须与固件内核一致 · 保留最近 3 个版本</span>
 </div>
 </main>"""
 
