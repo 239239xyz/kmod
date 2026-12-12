@@ -133,6 +133,14 @@ td.op a{font-size:12.5px}
 .empty strong{display:block;color:var(--fg);margin-bottom:6px;font-size:15px}
 .backlink{display:inline-block;margin:0 0 12px;font-size:13.5px;color:var(--muted)}
 .backlink:hover{color:var(--accent)}
+.about{margin-top:28px;padding:16px 18px;border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--card);color:var(--muted);font-size:12.5px;line-height:1.75}
+.about h3{margin:0 0 8px;font-size:13px;color:var(--fg);font-weight:600}
+.about ul{margin:6px 0 8px;padding-left:18px}
+.about li{margin:3px 0}
+.about a{color:var(--accent);text-decoration:none}
+.about a:hover{text-decoration:underline}
+.about .note{margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:12px}
 .foot{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);
   font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
 .foot code{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:1px 5px;
@@ -326,6 +334,22 @@ def write_version_page(rel, n, total, date):
 <thead><tr><th>包名</th><th>版本</th><th>大小</th><th></th></tr></thead>
 <tbody id="rows"></tbody>
 </table></div>
+<section class="about">
+  <h3>关于</h3>
+  <p>本站分发的二进制包由以下公开源码编译而来：</p>
+  <ul>
+    <li>固件源码：<a href="https://github.com/pbs05/ponwrt" target="_blank" rel="noopener noreferrer">pbs05/ponwrt</a>（GPL-2.0-only）</li>
+    <li>构建配置与工作流：<a href="https://github.com/239239xyz/ponwrt-airoha" target="_blank" rel="noopener noreferrer">239239xyz/ponwrt-airoha</a></li>
+    <li>第三方插件：
+      <a href="https://github.com/vad-b/luci-app-tailscale-ng" target="_blank" rel="noopener noreferrer">luci-app-tailscale-ng</a>（GPL-3.0）、
+      <a href="https://github.com/sbwml/luci-app-mosdns" target="_blank" rel="noopener noreferrer">luci-app-mosdns / mosdns</a>（GPL-3.0）、
+      <a href="https://github.com/muink/openwrt-natmapt" target="_blank" rel="noopener noreferrer">natmapt</a>（MIT / Apache-2.0）、
+      <a href="https://github.com/huladabang/luci-theme-maofan" target="_blank" rel="noopener noreferrer">maofan 主题</a>（Apache-2.0）
+    </li>
+  </ul>
+  <p class="note">本项目与 OpenWrt、ImmortalWrt、Nokia、Airoha 官方无关，不代表其立场。
+  部分固件组件（如无线/网卡固件）版权归原厂所有，随固件整体分发。源码均可从上述仓库获取，符合 GPL 要求。</p>
+</section>
 <div class="foot">
   <span>安装：<code>apk update &amp;&amp; apk add &lt;包名&gt;</code> · 只建议 apk add，不要 apk upgrade</span>
   <span>固件仓：<a href="{FW_REPO}" target="_blank" rel="noopener noreferrer">ponwrt-airoha</a>
@@ -465,6 +489,22 @@ def main():
   </label>
 </div>
 <div class="cards" id="cards">{''.join(cards)}</div>
+<section class="about">
+  <h3>关于</h3>
+  <p>本站分发的二进制包由以下公开源码编译而来：</p>
+  <ul>
+    <li>固件源码：<a href="https://github.com/pbs05/ponwrt" target="_blank" rel="noopener noreferrer">pbs05/ponwrt</a>（GPL-2.0-only）</li>
+    <li>构建配置与工作流：<a href="https://github.com/239239xyz/ponwrt-airoha" target="_blank" rel="noopener noreferrer">239239xyz/ponwrt-airoha</a></li>
+    <li>第三方插件：
+      <a href="https://github.com/vad-b/luci-app-tailscale-ng" target="_blank" rel="noopener noreferrer">luci-app-tailscale-ng</a>（GPL-3.0）、
+      <a href="https://github.com/sbwml/luci-app-mosdns" target="_blank" rel="noopener noreferrer">luci-app-mosdns / mosdns</a>（GPL-3.0）、
+      <a href="https://github.com/muink/openwrt-natmapt" target="_blank" rel="noopener noreferrer">natmapt</a>（MIT / Apache-2.0）、
+      <a href="https://github.com/huladabang/luci-theme-maofan" target="_blank" rel="noopener noreferrer">maofan 主题</a>（Apache-2.0）
+    </li>
+  </ul>
+  <p class="note">本项目与 OpenWrt、ImmortalWrt、Nokia、Airoha 官方无关，不代表其立场。
+  部分固件组件（如无线/网卡固件）版权归原厂所有，随固件整体分发。源码均可从上述仓库获取，符合 GPL 要求。</p>
+</section>
 <div class="foot">
   <span>固件仓：<a href="{FW_REPO}" target="_blank" rel="noopener noreferrer">ponwrt-airoha</a>
         （<a href="{FW_RELEASES}" target="_blank" rel="noopener noreferrer">下载固件</a>）
