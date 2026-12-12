@@ -364,8 +364,8 @@ def write_version_page(rel, n, total, date):
   <h3>关于</h3>
   <p>本站分发的二进制包由以下公开源码编译而来：</p>
   <ul>
-    <li>固件源码：<a href="https://github.com/pbs05/ponwrt" target="_blank" rel="noopener noreferrer">pbs05/ponwrt</a>（GPL-2.0-only）</li>
-    <li>构建配置与工作流：<a href="https://github.com/239239xyz/ponwrt-airoha" target="_blank" rel="noopener noreferrer">239239xyz/ponwrt-airoha</a></li>
+    <li>上游固件源码：<a href="https://github.com/pbs05/ponwrt" target="_blank" rel="noopener noreferrer">pbs05/ponwrt</a></li>
+    <li>构建配置与工作流：<a href="https://github.com/239239xyz/ponwrt-airoha" target="_blank" rel="noopener noreferrer">Ponwrt-airoha</a></li>
   </ul>
   <p class="note">本项目为非官方项目。部分固件组件版权归原厂所有，随固件整体分发；
   所需源码均从公开仓库获取。</p>
@@ -533,8 +533,8 @@ def main():
   <h3>关于</h3>
   <p>本站分发的二进制包由以下公开源码编译而来：</p>
   <ul>
-    <li>固件源码：<a href="https://github.com/pbs05/ponwrt" target="_blank" rel="noopener noreferrer">pbs05/ponwrt</a>（GPL-2.0-only）</li>
-    <li>构建配置与工作流：<a href="https://github.com/239239xyz/ponwrt-airoha" target="_blank" rel="noopener noreferrer">239239xyz/ponwrt-airoha</a></li>
+    <li>上游固件源码：<a href="https://github.com/pbs05/ponwrt" target="_blank" rel="noopener noreferrer">pbs05/ponwrt</a></li>
+    <li>构建配置与工作流：<a href="https://github.com/239239xyz/ponwrt-airoha" target="_blank" rel="noopener noreferrer">Ponwrt-airoha</a></li>
   </ul>
   <p class="note">本项目为非官方项目。部分固件组件版权归原厂所有，随固件整体分发；
   所需源码均从公开仓库获取。</p>
