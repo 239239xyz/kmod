@@ -1,6 +1,7 @@
 # PonWrt 软件源
 
-Airoha **AN7581 / AN7583**（Nokia XG-040G-MD、XG-040G-MF 等）固件的**内核模块与插件软件源**，GitHub Pages 发布。
+Airoha **AN7581 / AN7583**（Nokia XG-040G-MD、XG-040G-MF 等）固件的**内核模块与插件软件源**，
+GitHub Pages 发布。
 
 ```
 浏览：https://kmod.198168.xyz/
@@ -8,9 +9,11 @@ Airoha **AN7581 / AN7583**（Nokia XG-040G-MD、XG-040G-MF 等）固件的**内�
 ```
 
 内容由 [ponwrt-airoha](https://github.com/239239xyz/ponwrt-airoha) 的 `KMOD 软件源` 工作流
-自动编译推送，**不要手工改**。
+自动编译推送，**不要手工改本仓库的文件**（除了 `scripts/index.py`）。
 
 ## 为什么需要它
+
+固件是精简版，只带系统必需的组件，第三方应用一概不打包。想要什么得自己装——但装不上：
 
 OpenWrt 的 kmod 在 apk 层被绑死在精确的内核版本上：
 
@@ -37,7 +40,7 @@ md5( 内核 tarball hash + target/linux/{airoha,generic} 全部文件内容 hash
 ```sh
 apk update
 apk add kmod-tun
-apk add luci-app-tailscale-ng
+apk add luci-app-tailscale-ng luci-i18n-tailscale-ng-zh-cn
 ```
 
 > **只建议 `apk add`，不要 `apk upgrade`。**
@@ -49,11 +52,11 @@ apk add luci-app-tailscale-ng
 snapshot/targets/airoha/an7581/<内核版本~vermagic-r1>/
 ├── packages.adb     已签名索引（apk 认这个）
 ├── index.json       包名 → 版本
-├── index.html       包列表页（搜索 + 类型过滤）
+├── index.html       包列表页（搜索 + 分组 + 复制命令）
 ├── *.buildinfo      构建配置 / feeds 版本
 └── *.apk            包本体
 state.json           最新版本、上游提交、保留列表
-scripts/index.py     生成首页与每版本页
+scripts/index.py     生成首页与版本页（推送后自动执行）
 CNAME                自定义域名
 ```
 
@@ -61,34 +64,33 @@ CNAME                自定义域名
 
 ## 发布内容
 
-清单在构建仓库的 [kmods.list](https://github.com/239239xyz/ponwrt-airoha/blob/main/kmods.list)（本仓库的同名文件只是占位），共 **90 条**，按功能分组：
+清单在构建仓库的 [kmods.list](https://github.com/239239xyz/ponwrt-airoha/blob/main/kmods.list)
+（本仓库的同名文件只是占位），共 **89 条**，按功能分组：
 
-| 组 | 内容 |
-|---|---|
-| 一、内核模块 | 隧道/VPN、虚拟接口、nftables、USB、存储、拨号、流控 |
-| 二、组网 / 远程 | Tailscale、ZeroTier、WireGuard、frpc、ttyd |
-| 三、DNS | MosDNS、SmartDNS、AdGuardHome、DDNS |
-| 四、网络工具 | UPnP、WOL、natmapt、banip |
-| 五、共享 / 存储 | Samba4、hd-idle |
-| 六、IPTV / 授权 | rtp2httpd、vlmcsd |
-| 七、主题 | maofan 主题 + 设置面板 + 数据包 |
+| 组 | 数量 | 内容 |
+|---|---|---|
+| 一、内核模块 | 39 | 隧道/VPN、虚拟接口、nftables、USB、存储、拨号、流控 |
+| 二、组网 / 远程 | 14 | Tailscale、ZeroTier、WireGuard、frpc、ttyd |
+| 三、DNS | 12 | MosDNS、SmartDNS、AdGuardHome、DDNS |
+| 四、网络工具 | 10 | UPnP、WOL、natmapt、banip |
+| 五、共享 / 存储 | 5 | Samba4、hd-idle |
+| 六、IPTV / 授权 | 6 | rtp2httpd、vlmcsd |
+| 七、主题 | 3 | maofan 主题 + 设置面板 + 数据包 |
 
-只编清单里的包（不再编一千多个 kmod），一轮构建约 **40–50 分钟**。
-ONU 菜单、dufs、p910nd 不在源里：它们要么固件自带，要么依赖 Rust 工具链太费时间。
-
-实际发布的包更多：脚本会**自动补齐依赖闭包**。
+实际发布的包更多：脚本会**自动补齐依赖闭包**。当前一版发布 **205 个包**（81 个 kmod
++ 124 个插件和依赖库），共约 58 MB。
 
 **系统包强制排除**：`kernel`、`libc`、`base-files`、`libgcc1`、`libpthread`、`librt`、
 `libatomic1`、`libxtables12`、`luci-base` 等由固件提供，索引里一旦出现就构建失败。
 
 ## 保留策略
 
-**只保留最近 3 个内核版本目录**，第 4 个出现时自动删最旧。
+只保留**最近 3 个内核版本**，第 4 个出现时自动删最旧。
 
 | 项 | 数值 |
 |---|---|
-| 单版本 | 约 40–50 MB |
-| 3 个版本 | 约 130 MB |
+| 单个版本 | 约 58 MB（205 个包） |
+| 3 个版本 | 约 175 MB |
 | Pages 上限 | 1 GB 站点 / 100 GB 月流量 |
 
 ## 签名
@@ -99,13 +101,18 @@ ONU 菜单、dufs、p910nd 不在源里：它们要么固件自带，要么依�
 
 ## 怎么更新
 
-1. 在构建仓库改 `kmods.list`（和在用的包名列表）；
-2. 如果包不在官方 feed，需要在工作流里加一句 `git clone`（第三方仓库**不锁版本**，每次构建拉最新）；
-3. 跑 `KMOD 软件源` 工作流并勾 **force**（否则会被“上游未变”跳过）；
-4. 推送后 Pages 自动重建，几分钟内生效。
+**更新节奏**：源跟着固件走。
 
-**更新节奏**：源跟着固件走——只有上游三个仓库（ponwrt / pon-drivers / pon-userspace）
-有更新时才自动重建，重建时会顺带把第三方插件拉到最新。第三方插件自己更新不会触发重建。
+```
+固件上游有更新 → PonWrt 云编译成功 → 自动触发本源重建（拉第三方最新版）
+固件没更新     → 源不动
+第三方插件更新 → 不触发任何构建
+```
+
+想立刻更新，在构建仓库手动跑一次 `KMOD 软件源` 并勾 **force**。
+
+**加/去一个包**：只改构建仓库的 `kmods.list`，然后重跑一次 `KMOD 软件源`（勾 force）。
+工作流会把它里面的 `kmod-*` 当内核模块、其余当插件，自动拼出 `CONFIG_PACKAGE_<包名>=y`。
 
 ## 常见问题
 
@@ -115,3 +122,14 @@ ONU 菜单、dufs、p910nd 不在源里：它们要么固件自带，要么依�
 | `apk add` 找不到包 | 不在白名单，或旧版本目录已被清理 |
 | `UNTRUSTED signature` | 固件缺 `kmod-core.pem`，或索引来自别的密钥 |
 | 站点 404 | DNS / 证书或 Pages 构建中，看 Actions 里的 `pages build and deployment` |
+| 页面还是旧版 | Pages 构建排队中，等 1–2 分钟；或浏览器缓存，硬刷 |
+
+## 许可
+
+本站分发的二进制包由以下公开源码编译而来：
+
+- 上游固件源码：[pbs05/ponwrt](https://github.com/pbs05/ponwrt)
+- 构建配置与工作流：[Ponwrt-airoha](https://github.com/239239xyz/ponwrt-airoha)
+
+本项目为非官方项目。部分固件组件版权归原厂原作者所有，随固件整体分发；所需源码均从公开
+仓库获取。
