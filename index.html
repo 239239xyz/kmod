@@ -132,6 +132,12 @@ td.op a{font-size:12.5px}
 .about li{margin:3px 0}
 .about a{color:var(--accent);text-decoration:none}
 .about a:hover{text-decoration:underline}
+.about pre{margin:9px 0;padding:9px 12px;background:var(--bg);border:1px solid var(--line);
+  border-radius:8px;overflow-x:auto;font-family:var(--mono);font-size:12px;line-height:1.65}
+.about code{font-family:var(--mono);font-size:12px;background:var(--bg);border:1px solid var(--line);
+  padding:1px 5px;border-radius:5px;word-break:break-all}
+.about pre code{background:none;border:0;padding:0;word-break:normal}
+.about strong{color:var(--fg);font-weight:600}
 .about .note{margin:10px 0 0;padding-top:10px;border-top:1px solid var(--line);font-size:12px}
 .foot{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:var(--muted);
   font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
@@ -193,6 +199,24 @@ td.op a{font-size:12.5px}
     <a class="chip-link" href="snapshot/targets/airoha/an7581/6.18.60~650e59d9fea265ac27716e625bf1fd74-r1/index.json">index.json</a>
   </div>
 </article></div>
+<section class="about">
+  <h3>为什么有这个源</h3>
+  <p>本项目产出的固件是<strong>精简版</strong>：镜像里只带系统必需的组件，Tailscale、MosDNS、Samba
+  这类第三方应用一概不打包。好处是体积小、启动快、升级干净，代价是想要什么得自己装。</p>
+  <p>装，就绕不开内核模块的版本问题。OpenWrt 的内核模块在打包那一刻就和内核版本绑死了：</p>
+  <pre><code>kmod-tun  依赖  kernel (=6.18.60~650e59d9…-r1)</code></pre>
+  <p><code>~</code> 后面那串是 vermagic，由内核源码和板级补丁算出来。固件和官方源用的不是同一份源码，
+  算出的值对不上；官方源里也没有 Airoha AN7581 / AN7583 这套内核的模块。于是想装个
+  <code>kmod-tun</code>，等来的只是一句「依赖无法满足」。</p>
+  <p>这个源补的就是这个缺口：用<strong>和固件完全相同的上游提交、相同的补丁、相同的 vermagic</strong>
+  编译，只发布用得上的模块和插件。</p>
+  <p>固件保持精简，想扩展的时候来这里装：</p>
+  <ul>
+    <li>目录名里的 <code>~vermagic</code> 和固件内核一致，装得上</li>
+    <li>系统包（<code>kernel</code>、<code>libc</code>、<code>base-files</code>）强制排除，不会误升级内核</li>
+    <li>需要什么装什么，不必为了一个功能重刷整机固件</li>
+  </ul>
+</section>
 <section class="about">
   <h3>关于</h3>
   <p>本站分发的二进制包由以下公开源码编译而来：</p>
