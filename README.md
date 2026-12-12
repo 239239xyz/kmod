@@ -1,6 +1,6 @@
-# PonWrt kmod 源
+# Airoha AN7581 / AN7583 软件源
 
-Airoha AN7581（XG-040G-MD 系列）固件的**内核模块与插件软件源**，GitHub Pages 发布。
+Airoha **AN7581 / AN7583**（Nokia XG-040G-MD、XG-040G-MF 等）固件的**内核模块与插件软件源**，GitHub Pages 发布。
 
 ```
 浏览：https://kmod.198168.xyz/
