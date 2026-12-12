@@ -366,12 +366,6 @@ def write_version_page(rel, n, total, date):
   <ul>
     <li>固件源码：<a href="https://github.com/pbs05/ponwrt" target="_blank" rel="noopener noreferrer">pbs05/ponwrt</a>（GPL-2.0-only）</li>
     <li>构建配置与工作流：<a href="https://github.com/239239xyz/ponwrt-airoha" target="_blank" rel="noopener noreferrer">239239xyz/ponwrt-airoha</a></li>
-    <li>第三方插件：
-      <a href="https://github.com/vad-b/luci-app-tailscale-ng" target="_blank" rel="noopener noreferrer">luci-app-tailscale-ng</a>（GPL-3.0）、
-      <a href="https://github.com/sbwml/luci-app-mosdns" target="_blank" rel="noopener noreferrer">luci-app-mosdns / mosdns</a>（GPL-3.0）、
-      <a href="https://github.com/muink/openwrt-natmapt" target="_blank" rel="noopener noreferrer">natmapt</a>（MIT / Apache-2.0）、
-      <a href="https://github.com/huladabang/luci-theme-maofan" target="_blank" rel="noopener noreferrer">maofan 主题</a>（Apache-2.0）
-    </li>
   </ul>
   <p class="note">本项目与 OpenWrt、ImmortalWrt、Nokia、Airoha 官方无关，不代表其立场。
   部分固件组件（如无线/网卡固件）版权归原厂所有，随固件整体分发。源码均可从上述仓库获取，符合 GPL 要求。</p>
@@ -541,12 +535,6 @@ def main():
   <ul>
     <li>固件源码：<a href="https://github.com/pbs05/ponwrt" target="_blank" rel="noopener noreferrer">pbs05/ponwrt</a>（GPL-2.0-only）</li>
     <li>构建配置与工作流：<a href="https://github.com/239239xyz/ponwrt-airoha" target="_blank" rel="noopener noreferrer">239239xyz/ponwrt-airoha</a></li>
-    <li>第三方插件：
-      <a href="https://github.com/vad-b/luci-app-tailscale-ng" target="_blank" rel="noopener noreferrer">luci-app-tailscale-ng</a>（GPL-3.0）、
-      <a href="https://github.com/sbwml/luci-app-mosdns" target="_blank" rel="noopener noreferrer">luci-app-mosdns / mosdns</a>（GPL-3.0）、
-      <a href="https://github.com/muink/openwrt-natmapt" target="_blank" rel="noopener noreferrer">natmapt</a>（MIT / Apache-2.0）、
-      <a href="https://github.com/huladabang/luci-theme-maofan" target="_blank" rel="noopener noreferrer">maofan 主题</a>（Apache-2.0）
-    </li>
   </ul>
   <p class="note">本项目与 OpenWrt、ImmortalWrt、Nokia、Airoha 官方无关，不代表其立场。
   部分固件组件（如无线/网卡固件）版权归原厂所有，随固件整体分发。源码均可从上述仓库获取，符合 GPL 要求。</p>
