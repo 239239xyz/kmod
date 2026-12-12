@@ -1,4 +1,4 @@
-# Airoha PonWrt 软件源
+# PonWrt 软件源
 
 Airoha **AN7581 / AN7583**（Nokia XG-040G-MD、XG-040G-MF 等）固件的**内核模块与插件软件源**，GitHub Pages 发布。
 
