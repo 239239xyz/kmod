@@ -342,8 +342,9 @@ def write_version_page(rel, n, total, date):
 </table></div>
 <section class="about">
   <h3>为什么有这个源</h3>
-  <p>本项目产出的固件是<strong>精简版</strong>：镜像里只带系统必需的组件，Tailscale、MosDNS、Samba
-  这类第三方应用一概不打包。好处是体积小、启动快、升级干净，代价是想要什么得自己装。</p>
+  <p><a href="https://github.com/239239xyz/ponwrt-airoha" target="_blank" rel="noopener noreferrer">ponwrt-airoha</a>
+  产出的固件是<strong>精简版</strong>：镜像里只带系统必需的组件，第三方应用一概不打包。
+  好处是体积小、启动快、升级干净，代价是想要什么得自己装。</p>
   <p>装，就绕不开内核模块的版本问题。OpenWrt 的内核模块在打包那一刻就和内核版本绑死了：</p>
   <pre><code>kmod-tun  依赖  kernel (=6.18.60~650e59d9…-r1)</code></pre>
   <p><code>~</code> 后面那串是 vermagic，由内核源码和板级补丁算出来。固件和官方源用的不是同一份源码，
@@ -515,8 +516,9 @@ def main():
 <div class="cards" id="cards">{''.join(cards)}</div>
 <section class="about">
   <h3>为什么有这个源</h3>
-  <p>本项目产出的固件是<strong>精简版</strong>：镜像里只带系统必需的组件，Tailscale、MosDNS、Samba
-  这类第三方应用一概不打包。好处是体积小、启动快、升级干净，代价是想要什么得自己装。</p>
+  <p><a href="https://github.com/239239xyz/ponwrt-airoha" target="_blank" rel="noopener noreferrer">ponwrt-airoha</a>
+  产出的固件是<strong>精简版</strong>：镜像里只带系统必需的组件，第三方应用一概不打包。
+  好处是体积小、启动快、升级干净，代价是想要什么得自己装。</p>
   <p>装，就绕不开内核模块的版本问题。OpenWrt 的内核模块在打包那一刻就和内核版本绑死了：</p>
   <pre><code>kmod-tun  依赖  kernel (=6.18.60~650e59d9…-r1)</code></pre>
   <p><code>~</code> 后面那串是 vermagic，由内核源码和板级补丁算出来。固件和官方源用的不是同一份源码，
